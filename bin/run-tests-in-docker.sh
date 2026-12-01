@@ -28,4 +28,4 @@ docker run \
     --volume "${PWD}/bin/run-tests.sh:/opt/analyzer/bin/run-tests.sh" \
     --workdir /opt/analyzer \
     --entrypoint /opt/analyzer/bin/run-tests.sh \
-    exercism/replace-this-with-the-track-slug-analyzer
+    exercism/replace-this-with-the-track-slug-analyzer "$@"

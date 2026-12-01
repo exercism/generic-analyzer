@@ -22,12 +22,15 @@ for test_dir in tests/*; do
 
     for file in analysis.json tags.json; do
         expected_file="expected_${file}"
-        echo "${test_dir_name}: comparing ${file} to ${expected_file}"
-
-        if ! diff "${test_dir_path}/${file}" "${test_dir_path}/${expected_file}"; then
-            exit_code=1
+        if [ "$1" = update ]; then
+            cp "${test_dir_path}/${file}" "${test_dir_path}/${expected_file}"
+        else
+            echo "${test_dir_name}: comparing ${expected_file} to ${file}"
+            if ! diff "${test_dir_path}/${expected_file}" "${test_dir_path}/${file}"; then
+                exit_code=1
+            fi
         fi
     done
 done
 
-exit ${exit_code}
+exit "${exit_code}"
